@@ -3,10 +3,12 @@ from typing import Optional
 import httpx
 from fastapi import HTTPException, status
 
+XLSX_CONTENT_TYPE = (
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+)
+
 
 class YandexDiskClient:
-    """Универсальный клиент для API Яндекс Диска"""
-
     def __init__(self, token: str):
         self.token = token
         self.base_url = 'https://cloud-api.yandex.net/v1/disk'
@@ -21,8 +23,11 @@ class YandexDiskClient:
         if self._client:
             await self._client.aclose()
 
-    async def create_excel_file(self, title: str, folder: str = 'QRKot Reports') -> tuple[str, str]:
-        """Возвращает ссылку для загрузки и путь к файлу на Диске."""
+    async def create_excel_file(
+            self,
+            title: str,
+            folder: str = 'QRKot Reports'
+    ) -> tuple[str, str]:
         await self._create_folder(folder)
         file_path = f'disk:/{folder}/{title}.xlsx'
 
@@ -44,16 +49,14 @@ class YandexDiskClient:
         return upload_url, file_path
 
     async def upload_file(self, upload_url: str, content: bytes):
-        """Загружает бинарное содержимое файла по ссылке."""
         response = await self._client.put(
             upload_url,
             content=content,
-            headers={'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
+            headers={'Content-Type': XLSX_CONTENT_TYPE}
         )
         response.raise_for_status()
 
     async def publish_file(self, file_path: str) -> str:
-        """Делает файл публичным и возвращает ссылку"""
         response = await self._client.put(
             f'{self.base_url}/resources/publish',
             headers=self.headers,
@@ -79,7 +82,6 @@ class YandexDiskClient:
         return public_url
 
     async def _create_folder(self, folder: str):
-        """Создаёт папку QRKot Reports, если её нет."""
         try:
             response = await self._client.put(
                 f'{self.base_url}/resources',
@@ -93,7 +95,6 @@ class YandexDiskClient:
 
 
 async def get_yandex_client():
-    """Dependency для получения клиента Яндекс Диска"""
     from app.core.config import settings
 
     if settings.yandex_disk_token is None:

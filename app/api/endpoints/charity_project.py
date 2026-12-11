@@ -3,21 +3,17 @@ from typing import Annotated, List
 from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.validators import (
-    check_charity_project_exists,
-    check_name_duplicate,
-    check_project_before_delete,
-    check_project_before_edit,
-)
+from app.api.validators import (check_charity_project_exists,
+                                check_name_duplicate,
+                                check_project_before_delete,
+                                check_project_before_edit)
 from app.core.db import get_async_session
 from app.core.user import current_superuser
 from app.crud.charity_project import charity_project_crud
 from app.crud.donation import donation_crud
-from app.schemas.charity_project import (
-    CharityProjectCreate,
-    CharityProjectDB,
-    CharityProjectUpdate
-)
+from app.schemas.charity_project import (CharityProjectCreate,
+                                         CharityProjectDB,
+                                         CharityProjectUpdate)
 from app.services.investment import close_if_full, invest
 
 router = APIRouter()

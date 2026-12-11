@@ -1,4 +1,3 @@
-from idlelib.calltip_w import CHECKHIDE_SEQUENCES
 from typing import Any, Dict, List, Optional
 
 from sqlalchemy import select
@@ -33,6 +32,7 @@ class CRUDCharityProject(CRUDBase):
                    CharityProject.close_date,
                    ).where(CharityProject.fully_invested.is_(True))
         )
+
         projects = []
         for project in result.all():
             projects.append({
@@ -40,8 +40,8 @@ class CRUDCharityProject(CRUDBase):
                 'description': project.description,
                 'time': project.close_date - project.create_date,
             })
-        return sorted(projects, key=lambda project: project['time'])
 
+        return sorted(projects, key=lambda p: p['time'])
 
 
 charity_project_crud = CRUDCharityProject(CharityProject)

@@ -1,11 +1,7 @@
 from fastapi import APIRouter
 
-from app.api.endpoints import (
-    charity_project_router,
-    donation_router,
-    user_router,
-    yandex_router,
-)
+from app.api.endpoints import (charity_project_router, donation_router,
+                               user_router, yandex_router)
 from app.core.constants import Tag
 
 main_router = APIRouter()

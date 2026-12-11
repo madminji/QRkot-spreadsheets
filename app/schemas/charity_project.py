@@ -3,12 +3,8 @@ from typing import Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.core.constants import (
-    DESCRIPTION_MIN_LENGTH,
-    MIN_AMOUNT,
-    NAME_MAX_LENGTH,
-    NAME_MIN_LENGTH,
-)
+from app.core.constants import (DESCRIPTION_MIN_LENGTH, MIN_AMOUNT,
+                                NAME_MAX_LENGTH, NAME_MIN_LENGTH)
 
 
 class CharityProjectCreate(BaseModel):
